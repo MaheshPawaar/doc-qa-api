@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doc-qa-api"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    # Web framework
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.30.6",
+
+    # Database
+    "sqlalchemy[asyncio]==2.0.35",
+    "asyncpg==0.29.0",
+    "pgvector==0.3.2",
+    "alembic==1.13.3",
+    "psycopg2-binary==2.9.9",
+
+    # Validation & settings
+    "pydantic==2.9.2",
+    "pydantic-settings==2.5.2",
+
+    # Task queue
+    "celery==5.4.0",
+    "redis==5.1.0",
+
+    # Document parsing
+    "pymupdf==1.27.2.3",
+    "langchain==0.3.1",
+    "langchain-text-splitters==0.3.0",
+    "langchain-community==0.3.1",
+    "langchain-groq==0.2.1",
+    "langchain-openai==0.2.1",
+    "langchain-google-genai==2.0.4",
+    "langchain-anthropic==0.3.1",
+
+    # LLM & embeddings
+    "anthropic>=0.41.0",
+    "openai==1.47.0",
+    "groq==0.11.0",
+    "google-generativeai==0.8.2",
+
+    # Utilities
+    "python-multipart==0.0.12",
+    "aiofiles==24.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.3",
+    "pytest-asyncio==0.24.0",
+    "pytest-cov==5.0.0",
+    "httpx==0.27.2",
+    "ruff==0.6.9",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
